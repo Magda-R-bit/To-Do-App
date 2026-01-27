@@ -60,9 +60,9 @@ function App() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 py-12 px-4">
+    <div className="min-h-screen bg-[url('/background/todoBackground.jpg')] bg-cover bg-center bg-fixed py-12 px-4">
       <div className="max-w-md mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
-        <div className="p-8 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+        <div className="p-8 bg-gradient-to-r from-slate-500 via-slate-600 to-slate-800 text-white">
           <h1 className="text-3xl font-bold text-center mb-2">Moja Lista Todo</h1>
           <p className="text-blue-100 text-center opacity-90">
             {todos.length} zadań, {todos.filter((t) => !t.completed).length} do zrobienia
@@ -89,7 +89,7 @@ function App() {
                 onClick={() => setFilter(f.id)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
                   filter === f.id
-                    ? 'bg-purple-600 text-white border-purple-600'
+                    ? 'bg-purple-400 text-white border-purple-400'
                     : 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200'
                 }`}
               >

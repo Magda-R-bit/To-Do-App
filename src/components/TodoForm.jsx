@@ -84,7 +84,8 @@ const TodoForm = ({ onAdd }) => {
 
       <button
         type="submit"
-        className="mt-1 w-full px-4 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+        className="mt-1 w-full px-4 py-2.5 bg-gray-500 text-white text-sm font-semibold
+           rounded-lg hover:bg-gray-700 transition-colors"
       >
         Dodaj zadanie
       </button>
