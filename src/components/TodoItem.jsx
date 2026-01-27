@@ -1,5 +1,6 @@
-// src/components/TodoItem.jsx
 import { FaTrash } from 'react-icons/fa'
+import { format, isToday, isTomorrow } from 'date-fns'
+import { pl } from 'date-fns/locale'
 
 const priorityStyles = {
   low: 'bg-green-50 text-green-700 border-green-200',
@@ -13,7 +14,17 @@ const priorityLabel = {
   high: 'Wysoki',
 }
 
+const formatDueDate = (isoString) => {
+  if (!isoString) return null
+  const date = new Date(isoString)
+  if (isToday(date)) return 'Dzisiaj'
+  if (isTomorrow(date)) return 'Jutro'
+  return format(date, 'dd.MM.yyyy', { locale: pl })
+}
+
 const TodoItem = ({ todo, onToggle, onDelete }) => {
+  const dueLabel = formatDueDate(todo.dueDate)
+
   return (
     <li className="flex items-center gap-3 p-3 bg-white border rounded-lg shadow-sm hover:shadow-md transition-all">
       <input
@@ -25,20 +36,27 @@ const TodoItem = ({ todo, onToggle, onDelete }) => {
       />
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 mb-1">
           <span
             className={`px-2 py-0.5 text-[10px] font-semibold rounded-full border ${priorityStyles[todo.priority]}`}
           >
             {priorityLabel[todo.priority]}
           </span>
-          <span
-            className={`text-sm break-words ${
-              todo.completed ? 'line-through text-gray-400' : 'text-gray-900'
-            }`}
-          >
-            {todo.text}
-          </span>
+
+          {dueLabel && (
+            <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              {dueLabel}
+            </span>
+          )}
         </div>
+
+        <span
+          className={`text-sm break-words ${
+            todo.completed ? 'line-through text-gray-400' : 'text-gray-900'
+          }`}
+        >
+          {todo.text}
+        </span>
       </div>
 
       <button

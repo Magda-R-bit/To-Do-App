@@ -1,30 +1,28 @@
-// src/App.jsx
 import { useState, useEffect } from 'react'
 import TodoForm from './components/TodoForm'
 import TodoList from './components/TodoList'
 
 function App() {
   const [todos, setTodos] = useState([])
-  const [filter, setFilter] = useState('all') // all | active | completed
+  const [filter, setFilter] = useState('all')
   const [search, setSearch] = useState('')
 
-  // Ładowanie z localStorage
   useEffect(() => {
     const saved = localStorage.getItem('todos')
     if (saved) setTodos(JSON.parse(saved))
   }, [])
 
-  // Zapisywanie do localStorage
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos))
   }, [todos])
 
-  const addTodo = (text, priority) => {
+  const addTodo = (text, priority, dueDate) => {
     const newTodo = {
       id: Date.now(),
       text,
       completed: false,
-      priority, // low | medium | high
+      priority,
+      dueDate: dueDate ? dueDate.toISOString() : null, // zapisujemy ISO
     }
     setTodos([newTodo, ...todos])
   }
@@ -45,7 +43,6 @@ function App() {
     setTodos(todos.filter((todo) => !todo.completed))
   }
 
-  // Filtrowanie + szukanie
   const visibleTodos = todos
     .filter((todo) => {
       if (filter === 'active') return !todo.completed
@@ -65,7 +62,6 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 py-12 px-4">
       <div className="max-w-md mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
-        {/* Header */}
         <div className="p-8 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
           <h1 className="text-3xl font-bold text-center mb-2">Moja Lista Todo</h1>
           <p className="text-blue-100 text-center opacity-90">
@@ -73,12 +69,10 @@ function App() {
           </p>
         </div>
 
-        {/* Formularz dodawania */}
         <div className="p-6 pb-0">
           <TodoForm onAdd={addTodo} />
         </div>
 
-        {/* Wyszukiwarka + filtry */}
         <div className="px-6 pt-4 space-y-3">
           <input
             type="text"
@@ -105,7 +99,6 @@ function App() {
           </div>
         </div>
 
-        {/* Lista + akcje */}
         <div className="p-6 space-y-3">
           <TodoList todos={visibleTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
 

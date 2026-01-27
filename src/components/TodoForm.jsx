@@ -1,16 +1,18 @@
-// src/components/TodoForm.jsx
 import { useState } from 'react'
+import DatePicker from 'react-datepicker'
 
 const TodoForm = ({ onAdd }) => {
   const [text, setText] = useState('')
-  const [priority, setPriority] = useState('medium') // low | medium | high
+  const [priority, setPriority] = useState('medium')
+  const [dueDate, setDueDate] = useState(null)
 
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!text.trim()) return
-    onAdd(text.trim(), priority)
+    onAdd(text.trim(), priority, dueDate)
     setText('')
     setPriority('medium')
+    setDueDate(null)
   }
 
   return (
@@ -26,6 +28,7 @@ const TodoForm = ({ onAdd }) => {
         className="w-full p-2.5 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
 
+      {/* Priorytet */}
       <div className="flex items-center justify-between gap-3 text-xs">
         <span className="text-gray-500">Priorytet:</span>
         <div className="flex gap-2">
@@ -63,6 +66,20 @@ const TodoForm = ({ onAdd }) => {
             Wysoki
           </button>
         </div>
+      </div>
+
+      {/* Kalendarz */}
+      <div className="flex flex-col gap-1 text-xs">
+        <span className="text-gray-500">Termin (opcjonalnie):</span>
+        <DatePicker
+          selected={dueDate}
+          onChange={(date) => setDueDate(date)}
+          placeholderText="Wybierz datę"
+          dateFormat="yyyy-MM-dd"
+          minDate={new Date()}
+          className="w-full p-2.5 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+          calendarClassName="!bg-white !border !border-gray-200 !shadow-lg"
+        />
       </div>
 
       <button
